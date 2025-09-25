@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANK</title>
+        <link rel="icon" href="./images/logo.png">
+
+       <!-- bootsrap -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <section class="vh-100 bg-image">
+  <div class="mask d-flex align-items-center h-100 gradient-custom-3" style="background-color: rgb(52, 44, 33);">
+    <div class="container h-60">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+          <div class="card" style="border-radius: 15px;">
+            <div class="card-body p-5">
+
+              <form>
+               <img src="./image/bank.png" alt="" style="width: 17%; height: 20%; margin-left: 40%; margin-bottom: 2%;">
+               <p class="h4" style="margin-left: 38%;">My Bank</p>
+                <div data-mdb-input-init class="form-outline mb-4">
+                  <input type="text" id="accountno" placeholder="Account Number" class="form-control form-control-lg" />
+                </div>
+
+                <div data-mdb-input-init class="form-outline mb-4">
+                  <input type="text" id="password" placeholder="Password" class="form-control form-control-lg" />
+                  <label class="form-label" for="form3Example4cg"></label>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                  <button  type="button" data-mdb-button-init
+                    data-mdb-ripple-init class="btn btn-success btn-block btn-lg gradient-custom-4 text-body" onclick="loginuser()">Login</button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <script>
+        function login()
+        {
+            window.location="login.html"
+        }
+        function loginuser() {
+    const accountno = document.getElementById('accountno').value;
+    const password = document.getElementById('password').value;
+
+    if (!accountno || !password) {
+        alert("Please enter all fields");
+        return;
+    }
+
+    // Check if account exists
+    if (!(accountno in localStorage)) {
+        alert("Incorrect account number");
+        return;
+    }
+
+    // Get account details
+    const accountDetails = JSON.parse(localStorage.getItem(accountno));
+
+    // Verify password
+    if (password !== accountDetails.password) {
+        alert("Incorrect password");
+        return;
+    }
+
+    // Save current logged-in account (optional)
+    localStorage.setItem("currentUser", accountno);
+
+    alert("Login successful!");
+    window.location = "./deposit.html"; // redirect to deposit page
+}
+
+    </script>
+</body>
+</html>
